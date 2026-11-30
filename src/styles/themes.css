@@ -1,0 +1,203 @@
+/* Adaptive Atmosphere & Motion Rules */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--theme-bg-canvas, var(--bg-void));
+  transition: background var(--t-std) var(--ease-out);
+}
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: 0.28;
+  transition: background var(--t-reveal) var(--ease-out), opacity var(--t-std);
+}
+
+.ambient-glow--1 {
+  width: 640px;
+  height: 640px;
+  top: -260px;
+  right: -140px;
+  background: radial-gradient(circle, var(--theme-glow) 0%, transparent 72%);
+}
+
+.ambient-glow--2 {
+  width: 520px;
+  height: 520px;
+  bottom: -240px;
+  left: -140px;
+  background: radial-gradient(circle, var(--theme-surface-tint) 0%, transparent 72%);
+}
+
+[data-appearance="light"] .ambient-glow {
+  opacity: 0.2;
+}
+
+.ambient-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image: url('/assets/grain-tile.svg');
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: soft-light;
+}
+
+[data-appearance="light"] .ambient-grain {
+  opacity: 0.035;
+}
+
+/* Genuine Per-Atmosphere Surface Temperature & Typography Shifts */
+[data-appearance="light"][data-atmosphere="amber-parchment"],
+[data-appearance="light"][data-atmosphere="sunlit-limestone"],
+[data-appearance="light"][data-atmosphere="heritage-crest"],
+[data-appearance="light"][data-atmosphere="35mm-warmth"],
+[data-appearance="light"][data-atmosphere="travertine-silk"] {
+  --theme-bg-canvas: #F5EFE6;
+  --bg-elevated: #EAE1D3;
+  --bg-input: #F0E9DD;
+}
+
+[data-appearance="light"][data-atmosphere="botanical-linen"],
+[data-appearance="light"][data-atmosphere="solar-canopy"],
+[data-appearance="light"][data-atmosphere="moss-hollow"],
+[data-appearance="light"][data-atmosphere="glasshouse-emerald"],
+[data-appearance="light"][data-atmosphere="wabi-cedar"] {
+  --theme-bg-canvas: #F1F5F0;
+  --bg-elevated: #E3EAE1;
+  --bg-input: #EAF0E8;
+}
+
+[data-appearance="light"][data-atmosphere="neon-signal"],
+[data-appearance="light"][data-atmosphere="noir-rain"],
+[data-appearance="light"][data-atmosphere="matte-shell"],
+[data-appearance="light"][data-atmosphere="terminal-indigo"],
+[data-appearance="light"][data-atmosphere="fjord-birch"] {
+  --theme-bg-canvas: #F1F4F8;
+  --bg-elevated: #E3E8F0;
+  --bg-input: #EAEFF5;
+}
+
+[data-appearance="light"][data-atmosphere="monochrome-grid"],
+[data-appearance="light"][data-atmosphere="raw-concrete"] {
+  --theme-bg-canvas: #F8F8F8;
+  --bg-elevated: #ECECEC;
+  --bg-input: #F2F2F2;
+}
+
+[data-appearance="dark"][data-atmosphere="amber-parchment"],
+[data-appearance="dark"][data-atmosphere="heritage-crest"],
+[data-appearance="dark"][data-atmosphere="35mm-warmth"] {
+  --theme-bg-canvas: #0D0B09;
+  --theme-bg-panel: #15120F;
+  --theme-bg-well: #100E0B;
+}
+
+[data-appearance="dark"][data-atmosphere="botanical-linen"],
+[data-appearance="dark"][data-atmosphere="glasshouse-emerald"],
+[data-appearance="dark"][data-atmosphere="moss-hollow"],
+[data-appearance="dark"][data-atmosphere="solar-canopy"] {
+  --theme-bg-canvas: #090D0B;
+  --theme-bg-panel: #101613;
+  --theme-bg-well: #0B100D;
+}
+
+[data-appearance="dark"][data-atmosphere="sea-glass"],
+[data-appearance="dark"][data-atmosphere="fjord-birch"],
+[data-appearance="dark"][data-atmosphere="matte-shell"] {
+  --theme-bg-canvas: #080C10;
+  --theme-bg-panel: #0F151C;
+  --theme-bg-well: #0B1015;
+}
+
+/* Atmosphere Display Font & Architectural Nuances */
+[data-atmosphere="amber-parchment"] .hero-title,
+[data-atmosphere="sunlit-limestone"] .hero-title,
+[data-atmosphere="heritage-crest"] .hero-title,
+[data-atmosphere="cathedral-velvet"] .hero-title,
+[data-atmosphere="wabi-cedar"] .hero-title,
+[data-atmosphere="travertine-silk"] .hero-title,
+[data-atmosphere="starlight-indigo"] .hero-title {
+  font-family: var(--theme-display-font);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+[data-atmosphere="neon-signal"] .studio-panel,
+[data-atmosphere="raw-concrete"] .studio-panel,
+[data-atmosphere="noir-rain"] .studio-panel,
+[data-atmosphere="terminal-indigo"] .studio-panel {
+  border-radius: 8px;
+}
+
+[data-atmosphere="botanical-linen"] .studio-panel,
+[data-appearance="light"][data-atmosphere="botanical-linen"] .studio-panel,
+[data-atmosphere="solar-canopy"] .studio-panel,
+[data-atmosphere="rose-cloud"] .studio-panel {
+  border-radius: 18px;
+}
+
+/* Identity Core Ambient Motion */
+@keyframes orbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes markPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.06) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.identity-core-orbits {
+  transform-origin: 400px 400px;
+  animation: orbitSlow 72s linear infinite;
+}
+
+.identity-core-satellites {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.identiq-mark.is-animating {
+  animation: markPulse 1.8s ease-in-out infinite;
+}
+
+/* Reduced Motion Comprehensive Support */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .identity-core-orbits,
+  .identity-core-satellites,
+  .identiq-mark.is-animating {
+    animation: none !important;
+  }
+}

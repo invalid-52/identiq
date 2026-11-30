@@ -1,0 +1,12 @@
+node_modules
+dist
+.DS_Store
+*.local
+.env
+.env.*
+
+!.env.example
+coverage/
+.vercel/
+*.log
+package-lock.backup.json
